@@ -42,13 +42,13 @@
   }
 
   function note(text, kind) {
-    return '<p class="ui-note' + (kind ? " ui-note-" + esc(kind) : "") + '">' + esc(text) + "</p>";
+    return '<div class="ui-note' + (kind ? " ui-note-" + esc(kind) : "") + '">' + esc(text) + "</div>";
   }
 
   function stateLine(kind, text) {
     var k = kind || "info";
     var role = k === "danger" ? "alert" : "status";
-    return '<p class="ui-state ui-state-' + esc(k) + '" role="' + role + '">' + esc(text) + "</p>";
+    return '<div class="ui-state ui-state-' + esc(k) + '" role="' + role + '">' + esc(text) + "</div>";
   }
 
   /**

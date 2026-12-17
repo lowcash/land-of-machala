@@ -303,7 +303,7 @@ const SCENE_OBJ_SOURCE = {
 /** Dev: the painted-only positions (no instance, one state) with their object and picture source (plan.objects). */
 function renderSceneObjectList(p) {
   const box = $("dev-scene-objects");
-  const list = box?.querySelector("ul");
+  const list = box?.querySelector('[role="list"]');
   if (!list || !p?.objects) return;
   const labels = (kind) => WORLD_STATE_LABELS[kind === "firewood" ? "firewood" : kind] || {};
   const withCard = new Set(WORLD_OBJ_DEFS.map((d) => sceneObjectOfWorldKey(d.key)?.id).filter(Boolean));
@@ -313,7 +313,7 @@ function renderSceneObjectList(p) {
   list.innerHTML = rest
     .map((o) => {
       const st = labels(o.kind)[o.state] || o.state;
-      return `<li data-source="${o.source}" title="${o.file || ""}">${escapeHtml(o.label)}: ${escapeHtml(st)} · ${SCENE_OBJ_SOURCE[o.source] || o.source}</li>`;
+      return `<div role="listitem" data-source="${o.source}" title="${o.file || ""}">${escapeHtml(o.label)}: ${escapeHtml(st)} · ${SCENE_OBJ_SOURCE[o.source] || o.source}</div>`;
     })
     .join("");
 }
@@ -380,7 +380,7 @@ function sceneShotHtml() {
   const CTL = LOM.SceneControls;
   const SC = LOM.SceneCompose;
   const head = sceneSectionHeadHtml(CTL.LABELS.camera, "camera", DEV_RESET_TITLE);
-  if (!devPlaceAnchors().length) return `${head}<p class="dev-scene-note">Toto místo zatím nemá kamery.</p>`;
+  if (!devPlaceAnchors().length) return `${head}<div class="dev-scene-note">Toto místo zatím nemá kamery.</div>`;
   const anchors = LOM.SceneObjects?.ANCHORS || [];
   const cameras = Object.values(SC.SHOTS).map((s) => ({ id: s.id, label: CTL.shotTitle(s, SC.SLOTS, anchors) }));
   const selected = sceneShotSelValue();
@@ -392,7 +392,7 @@ function sceneShotHtml() {
         <select id="dev-scene-shot" aria-label="Kamera místnosti: pozice a objekty" aria-labelledby="dev-scene-shot-lbl">${CTL.presetSelectHtml(items, selected)}</select>
       </div>
     </div>
-    <p class="dev-scene-readout" id="dev-scene-readout"></p>`;
+    <div class="dev-scene-readout" id="dev-scene-readout"></div>`;
 }
 
 /** Plate the dev bar describes: shot key + phase of the current plan (cast and placement choices depend on both). */
@@ -409,7 +409,7 @@ function sceneSlotsHtml() {
   const SC = LOM.SceneCompose;
   const CTL = LOM.SceneControls;
   if (!devPlaceAnchors().length) {
-    return `<p class="dev-scene-label">Pozice (postavy)</p><p class="dev-scene-note">Toto místo zatím nemá skládanou scénu.</p>`;
+    return `<div class="dev-scene-label">Pozice (postavy)</div><div class="dev-scene-note">Toto místo zatím nemá skládanou scénu.</div>`;
   }
   const { shot, phase } = devPlateKey();
   const rows = (SC.SLOTS || [])
@@ -518,7 +518,7 @@ function sceneFxFactory() {
 
 /** Section heading with its ↺ (data-scene-reset = section key, handled in onSceneComposeClick). */
 function sceneSectionHeadHtml(label, sec, title) {
-  return `<div class="dev-scene-head"><p class="dev-scene-label">${label}</p>${LOM.SceneControls.resetButtonHtml(`data-scene-reset="${sec}"`, title)}</div>`;
+  return `<div class="dev-scene-head"><div class="dev-scene-label">${label}</div>${LOM.SceneControls.resetButtonHtml(`data-scene-reset="${sec}"`, title)}</div>`;
 }
 
 /** Dev section ↺: the section's values back to the scene preset (same defaults as resetDevWorldSceneFromPreset). */
@@ -572,7 +572,7 @@ function sceneEffectsHtml() {
         <button type="button" class="dev-btn" data-scene-hold="-1">Držet vlevo</button>
         <button type="button" class="dev-btn" data-scene-hold="1">Držet vpravo</button>
       </div>
-      <p class="dev-scene-readout" id="dev-scene-probes"></p>
+      <div class="dev-scene-readout" id="dev-scene-probes"></div>
     </div>
   </div>`;
 }

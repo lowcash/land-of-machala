@@ -308,18 +308,18 @@ function renderDevStatus() {
   const total = Math.round(list.reduce((n, x) => n + x.pct, 0) / list.length);
   st.innerHTML = `
     <div class="box-subhead">
-    <p class="dev-total"><strong>Hotovost 2D ≈ ${total} %</strong></p>
+    <div class="dev-total"><strong>Hotovost 2D ≈ ${total} %</strong></div>
     </div>
     ${["funguje", "maketa", "chybí"]
       .map((stt) => {
         const items = list.filter((x) => x.status === stt);
         if (!items.length) return "";
-        return `<details class="dev-sec dev-sys-sec"${stt === "funguje" ? "" : " open"}><summary><span class="sys-${stt}">${stt}</span> ${items.length}</summary><ul class="dev-sys-list">${items
+        return `<details class="dev-sec dev-sys-sec"${stt === "funguje" ? "" : " open"}><summary><span class="sys-${stt}">${stt}</span> ${items.length}</summary><div role="list" class="dev-sys-list">${items
           .map(
             (x) =>
-              `<li><span class="dev-sys-name">${x.name}${x.phase ? ` <span class="dev-phase">${x.phase}</span>` : ""}</span><span class="dev-sys-pct">${x.pct}&nbsp;%</span><i class="dev-bar" aria-hidden="true"><b style="width:${x.pct}%"></b></i></li>`
+              `<div role="listitem"><span class="dev-sys-name">${x.name}${x.phase ? ` <span class="dev-phase">${x.phase}</span>` : ""}</span><span class="dev-sys-pct">${x.pct}&nbsp;%</span><i class="dev-bar" aria-hidden="true"><b style="width:${x.pct}%"></b></i></div>`
           )
-          .join("")}</ul></details>`;
+          .join("")}</div></details>`;
       })
       .join("")}`;
 }

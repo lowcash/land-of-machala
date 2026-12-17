@@ -975,7 +975,7 @@ function openDemoPrologEndModal() {
   el.setAttribute("aria-label", "Ukázková verze");
   /* no chrome header: centred text only (modal-centred) */
   el.innerHTML = `<div class="modal-sheet confirm-sheet modal-centred">
-      <p>${nbspCzech("Toto je ukázková verze, další část je ve vývoji. Prolog si můžeš projít znovu.", { tail: true })}</p>
+      <div class="confirm-text">${nbspCzech("Toto je ukázková verze, další část je ve vývoji. Prolog si můžeš projít znovu.", { tail: true })}</div>
       <div class="modal-actions confirm-actions">
         <button type="button" class="btn btn-primary" data-act="demo-restart">Projít prolog znovu</button>
       </div>
@@ -1435,7 +1435,7 @@ function paintOriginsContent(box, step, opts = {}) {
     .filter(Boolean)
     .join("\n")
     .split("\n")
-    .map((para) => `<p class="prose-beat origin-text">${nbspCzech(para, { tail: true })}</p>`)
+    .map((para) => `<div class="prose-beat origin-text">${nbspCzech(para, { tail: true })}</div>`)
     .join("");
   const bodyHtml = LOM.Kodex.annotate(bodyRaw, state.kodexSeen);
   const choicesHtml = step.choices
@@ -1466,7 +1466,7 @@ function paintOriginsContent(box, step, opts = {}) {
               <div class="origin-body${wait ? " is-reveal-wait" : ""}">${bodyHtml}</div>
             </div>
           </div>
-          ${state.prologReply && step.pick === "class" ? `<p class="prose-beat origin-reply${wait ? " is-reveal-wait" : ""}">${nbspCzech(state.prologReply)}</p>` : ""}
+          ${state.prologReply && step.pick === "class" ? `<div class="prose-beat origin-reply${wait ? " is-reveal-wait" : ""}">${nbspCzech(state.prologReply)}</div>` : ""}
         </div>
         <div class="origin-scroll-pane choices-pane">
           ${paneEdges}
@@ -1721,7 +1721,7 @@ function renderOrigins() {
     let replyEl = box.querySelector(".origin-reply");
     if (replyNeed) {
       if (!replyEl) {
-        replyEl = document.createElement("p");
+        replyEl = document.createElement("div");
         replyEl.className = "prose-beat origin-reply";
         box.querySelector(".origin-main")?.appendChild(replyEl);
       }

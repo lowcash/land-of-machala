@@ -11,7 +11,6 @@ select.dd-src,
   width: 1px !important;
   height: 1px !important;
   padding: 0 !important;
-  margin: -1px !important;
   overflow: hidden !important;
   clip: rect(0, 0, 0, 0) !important;
   white-space: nowrap !important;
@@ -63,7 +62,6 @@ button.dd-btn {
   height: 32px;
   min-height: 32px;
   max-height: 32px;
-  margin: 0;
   padding: var(--ui-select-padding, 0 1.85rem 0 0.65rem);
   font: inherit;
   font-family: var(--font-ui, var(--font, inherit));
@@ -140,7 +138,6 @@ button.dd-btn {
   min-height: var(--touch, 44px);
   height: auto;
   max-height: none;
-  margin: 0;
   padding: 0 0.65rem;
   font: inherit;
   color: inherit;
@@ -156,17 +153,16 @@ button.dd-btn {
 
 .dd-list {
   min-height: 0;
-  margin-top: var(--space-2, 0.5rem);
+padding-top: var(--space-2, 0.5rem);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
 .dd-pop > .dd-list:first-child {
-  margin-top: 0;
+padding-top: 0;
 }
 
 .dd-group + .dd-group {
-  margin-top: var(--space-1, 0.25rem);
   padding-top: var(--space-1, 0.25rem);
   border-top: 1px solid var(--line, #3a3128);
 }

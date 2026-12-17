@@ -385,15 +385,15 @@ function renderWorldDemo({ rebuildClock = true } = {}) {
   }
   /* Objects belong to the place: only a place with anchors (the tavern) has them; switching Místo empties the list. */
   if (!devPlaceAnchors().length) {
-    objects.innerHTML = `<p class="dev-scene-note">Toto místo zatím nemá objekty.</p>`;
+    objects.innerHTML = `<div class="dev-scene-note">Toto místo zatím nemá objekty.</div>`;
   } else {
     objects.innerHTML =
-      `<p class="dev-scene-label">Objekty na pozicích</p>` +
+      `<div class="dev-scene-label">Objekty na pozicích</div>` +
       WORLD_OBJ_DEFS.map((def) => {
         const inst = worldDemo.objects?.[def.key] || worldDemo[def.key];
         return inst ? worldObjCardHtml(def, inst) : "";
       }).join("") +
-      `<details class="dev-scene-objects" id="dev-scene-objects" ${sceneDemo?.objOpen ? "open" : ""}><summary>Další pozice (jen malba)</summary><ul></ul></details>`;
+      `<details class="dev-scene-objects" id="dev-scene-objects" ${sceneDemo?.objOpen ? "open" : ""}><summary>Další pozice (jen malba)</summary><div role="list"></div></details>`;
   }
   const c = worldDemo.counters;
   out.textContent = `svět: svíčky ${c.candle_burned} · pivo ${c.ale_drunk} · chléb ${c.bread_eaten} · dřevo ${c.firewood_burned}`;

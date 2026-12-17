@@ -99,14 +99,14 @@
         </details>
         <details class="dev-sec" data-sec="objekty" open><summary class="box-subhead">Objekty</summary>
           <div class="dev-world-objects" id="dev-world-objects" aria-live="polite"></div>
-          <pre class="dev-world-out" id="dev-world-out" aria-live="polite"></pre>
+          <div class="dev-world-out" id="dev-world-out" aria-live="polite"></div>
         </details>
         <details class="dev-sec" data-sec="efekty" open><summary class="box-subhead">Efekty</summary>
           <div class="dev-scene-compose" id="dev-scene-effects"></div>
         </details>
         <details class="dev-sec" data-sec="debug"><summary class="box-subhead">Vývojářské</summary><div class="dev-row dev-toggles" id="dev-debug-toggles" role="group" aria-label="Vývojářské nástroje (dev)"></div></details>
       </div>
-      <p id="dev-note" class="dev-note hidden"></p>
+      <div id="dev-note" class="dev-note hidden"></div>
     </div>
   </aside>
   <!-- Stav systému: its own floating box next to the dev box (same chrome, handle, drag and saved position). DEV only, like the dev box. -->
@@ -147,7 +147,7 @@
       <!-- Stage-level: top-right of viewport (landscape = horizontal center). Outside melt for hits. -->
       <button type="button" class="btn-ghost peek-btn has-tip" data-act="prolog-peek" data-tip="Rozhlédnout se" title="Rozhlédnout se" aria-label="Rozhlédnout se" aria-pressed="false"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span></button>
       <!-- Whole-scene view only: the drag cue (grab cursor on the picture + this small icon). -->
-      <p class="peek-drag-hint" role="img" aria-label="Posuň pohled" title="Posuň pohled"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></p>
+      <div class="peek-drag-hint" role="img" aria-label="Posuň pohled" title="Posuň pohled"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></div>
       <div class="landing-frame narrow prolog-frame">
         <section class="auth-card grow-card">
           <button type="button" class="origin-side-nav prev" data-act="origin-back" title="Zpět" aria-label="Zpět" hidden><span class="edge-chevron" aria-hidden="true">▾</span></button>

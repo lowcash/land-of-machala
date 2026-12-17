@@ -1,9 +1,9 @@
 /* --- soft reset: box model + list; heading/odstavce mají vlastní rytmus níž --- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; }
-ul, ol { margin: 0; padding: 0; list-style: none; }
-button, input, select, textarea { font: inherit; color: inherit; margin: 0; }
+body { display: contents; }
+ul, ol { padding: 0; list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
 img, svg { display: block; max-width: 100%; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -86,11 +86,8 @@ img, svg { display: block; max-width: 100%; }
 }
 
 /* Rytmus = parent gap. Nuluj i user-agent / zbytečné offsety. */
-h1, h2, h3, h4, p, ul, ol, li, blockquote, figure, dl, dt, dd, pre {
-  margin: 0;
-}
 h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; }
-p, li { line-height: 1.45; }
+p, li, [role="listitem"] { line-height: 1.45; }
 .clip {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -236,7 +233,6 @@ html.boxes-boot .storybook-bar .dev-chrome > :not(.dev-drag) {
 .storybook-bar.is-collapsed .dev-chrome,
 .storybook-bar.is-minimized .dev-chrome {
   padding: 0;
-  margin: 0;
   border-bottom: none;
   width: 100%;
   /* bar has a 1px border: inner square = 2rem - 2px, so the grip button stays square */
@@ -259,7 +255,6 @@ html.boxes-boot .storybook-bar .dev-chrome > :not(.dev-drag) {
   width: 1px;
   height: 1px;
   padding: 0;
-  margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
@@ -316,7 +311,6 @@ html.boxes-boot .storybook-bar .dev-chrome > :not(.dev-drag) {
   min-height: var(--sub-h);
   max-height: var(--sub-h);
   box-sizing: border-box;
-  margin: 0;
   padding: 0 0.35rem;
   display: flex;
   align-items: center;
@@ -356,7 +350,6 @@ html.boxes-boot .storybook-bar .dev-chrome > :not(.dev-drag) {
   box-sizing: border-box;
   height: var(--dev-chrome-h);
   min-height: var(--dev-chrome-h);
-  margin: 0;
 }
 .storybook-bar .dev-chrome > .dev-btn {
   display: inline-flex;
@@ -386,7 +379,6 @@ html.boxes-boot .storybook-bar .dev-chrome > :not(.dev-drag) {
   height: var(--ui-control-h);
   min-height: var(--ui-control-h);
   max-height: var(--ui-control-h);
-  margin: 0;
   padding: 0 0.5rem;
   line-height: normal;
   font-family: var(--ui-font);
@@ -398,7 +390,6 @@ html.boxes-boot .storybook-bar .dev-chrome > :not(.dev-drag) {
   align-items: center;
   align-self: center;
   height: var(--dev-chrome-h);
-  margin: 0;
 }
 .storybook-bar .dev-scroll {
   flex: 1 1 auto;
@@ -419,10 +410,9 @@ html.boxes-boot .storybook-bar .dev-chrome > :not(.dev-drag) {
 }
 .storybook-bar .dev-scroll > :first-child {
   /* First section starts at the scrollport top; sticky chain still pins at top: 0. */
-  margin-top: 0;
+  padding-top: 0;
 }
 .storybook-bar .dev-scroll > :last-child {
-  margin-bottom: 0;
 }
 /* Section / subsection bodies: never park under the sticky stack at rest. */
 .storybook-bar details.dev-sec[open] > :not(summary),
@@ -460,7 +450,6 @@ html.boxes-boot .storybook-bar .dev-chrome > :not(.dev-drag) {
   background: rgba(13, 9, 8, 0.92);
   color: var(--fg);
   padding: 0;
-  margin: 0;
   font-size: 0.9rem;
   line-height: 1;
   aspect-ratio: 1;
@@ -480,13 +469,11 @@ html.boxes-boot .storybook-bar .dev-chrome > :not(.dev-drag) {
 .storybook-bar .dev-opacity {
   display: inline-flex;
   align-items: center;
-  margin: 0;
   min-width: 3.5rem;
   cursor: pointer;
 }
 .storybook-bar .dev-opacity input[type="range"] {
   width: 3.5rem;
-  margin: 0;
   padding: 0;
   cursor: pointer;
   accent-color: var(--accent);
@@ -536,7 +523,6 @@ html.boxes-boot .storybook-bar .dev-chrome > :not(.dev-drag) {
   height: 16px;
   min-width: 16px;
   min-height: 16px;
-  margin: 0;
   accent-color: var(--ui-accent, var(--accent));
   border-radius: calc(var(--ui-control-radius) * 0.5);
   vertical-align: middle;
@@ -678,7 +664,7 @@ body:not(.has-dev) .storybook-bar,
   align-items: stretch;
   gap: 0.35rem;
   width: 100%;
-  margin: 0.35rem 0 0;
+  padding-top: 0.35rem;
   text-align: left;
 }
 .storybook-bar .dev-knobs > .dev-cas-row.dev-knob,
@@ -688,7 +674,6 @@ body:not(.has-dev) .storybook-bar,
   align-items: center;
   column-gap: 0.6rem;
   width: 100%;
-  margin: 0;
   font-family: var(--ui-font);
   font-size: var(--ui-fs-label, 12px);
   font-weight: var(--ui-fw-label, 500);
@@ -716,7 +701,7 @@ body:not(.has-dev) .storybook-bar,
   align-items: center;
   column-gap: 0.6rem;
   width: 100%;
-  margin: 0.2rem 0 0.35rem;
+  padding: 0.2rem 0.35rem 0.35rem;
   padding: 0 0.35rem;
   box-sizing: border-box;
 }
@@ -805,7 +790,7 @@ body:not(.has-dev) .storybook-bar,
   line-height: 1.3;
 }
 .dev-sec > summary::-webkit-details-marker { display: none; }
-.dev-sec[open] > summary { margin-bottom: 0.25rem; }
+.dev-sec[open] > summary { padding-bottom: 0.25rem; }
 /* chevron: stejná výška řádku jako text (align-items:center, bez margin-top) */
 .dev-sec > summary::before {
   content: "";
@@ -819,12 +804,11 @@ body:not(.has-dev) .storybook-bar,
   transform-origin: 50% 50%;
   transition: transform 0.15s;
   flex-shrink: 0;
-  margin: 0;
 }
 .dev-sec[open] > summary::before { transform: translate(0, -0.14rem) rotate(45deg); }
-.dev-note { margin: 0; color: var(--ui-color-helper, var(--muted)); font-size: var(--ui-fs-helper, 11.5px); font-weight: var(--ui-fw-body, 400); font-family: var(--ui-font); }
+.dev-note { color: var(--ui-color-helper, var(--muted)); font-size: var(--ui-fs-helper, 11.5px); font-weight: var(--ui-fw-body, 400); font-family: var(--ui-font); }
 .dev-world-out {
-  margin: 0.35rem 0 0;
+  padding-top: 0.35rem;
   padding: 0.35rem 0.45rem;
   max-height: 6rem;
   overflow: auto;
@@ -842,14 +826,14 @@ body:not(.has-dev) .storybook-bar,
   flex-direction: column;
   align-items: stretch;
   gap: 0.45rem;
-  margin-top: 0.35rem;
+  padding-top: 0.35rem;
   width: 100%;
 }
 .storybook-bar .dev-cas-pocasi > .dev-knobs[data-knob-sec="cas"] {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  margin: 0;
+  padding-top: 0;
 }
 .storybook-bar .dev-cas-row {
   display: grid;
@@ -858,7 +842,6 @@ body:not(.has-dev) .storybook-bar,
   column-gap: 0.6rem;
   row-gap: 0.15rem;
   width: 100%;
-  margin: 0;
   text-align: left;
 }
 .storybook-bar .dev-cas-lbl,
@@ -915,12 +898,12 @@ body:not(.has-dev) .storybook-bar,
   width: 100%;
   /* Clear sticky Čas a počasí section header. */
   scroll-margin-top: calc(var(--stick-1, 0px) + var(--sub-h, 24px) + 0.5rem);
-  margin-top: 0.15rem;
+  padding-top: 0.15rem;
   padding-top: 0.15rem;
 }
 /* Keep subsection bodies clear of sticky L2 rows at the same level. */
 .storybook-bar details.dev-sub[open] > summary {
-  margin-bottom: 0.4rem;
+  padding-bottom: 0.4rem;
 }
 .storybook-bar .dev-world-clock-row .dev-field-ctl {
   display: grid;
@@ -939,7 +922,6 @@ body:not(.has-dev) .storybook-bar,
   min-width: 0;
   max-width: none;
   height: var(--ui-control-h);
-  margin: 0;
   accent-color: var(--ui-accent, var(--accent));
   vertical-align: middle;
   box-sizing: border-box;
@@ -989,7 +971,7 @@ body:not(.has-dev) .storybook-bar,
   flex-direction: column;
   gap: 0.45rem;
   width: 100%;
-  margin-top: 0.35rem;
+  padding-top: 0.35rem;
 }
 .dev-obj {
   display: flex;
@@ -1066,11 +1048,10 @@ body:not(.has-dev) .storybook-bar,
   flex-wrap: wrap;
   gap: 0.25rem;
 }
-.dev-status { margin: 0; }
-.dev-status ul.dev-sys-list,
-.dev-status ul { margin: 0.3rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.35rem; }
+.dev-status .dev-sys-list,
+.dev-status [role="list"] { padding: 0.3rem 0 0; list-style: none; display: grid; gap: 0.35rem; }
 /* úzký floating panel: jméno+pct nahoře, pruh, poznámka – ne tři pevné sloupce */
-.dev-status li {
+.dev-status [role="listitem"] {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
@@ -1082,13 +1063,13 @@ body:not(.has-dev) .storybook-bar,
   padding: 0.15rem 0;
   border-bottom: 1px solid rgba(185, 168, 148, 0.12);
 }
-.dev-status li:last-child { border-bottom: none; }
+.dev-status [role="listitem"]:last-child { border-bottom: none; }
 .dev-sys-name { grid-area: name; font-weight: 600; color: var(--fg); min-width: 0; overflow-wrap: anywhere; }
 .dev-sys-pct { grid-area: pct; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
 .dev-status .dev-bar { grid-area: bar; display: block; height: 0.35rem; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
 .dev-bar b { display: block; height: 100%; background: #8fbf6a; }
 .dev-sys-note, .dev-status em { grid-area: note; opacity: 0.7; font-style: normal; font-size: 0.92em; line-height: 1.3; }
-.dev-total, .dev-legend { margin: 0.2rem 0; }
+.dev-total, .dev-legend { padding: 0.2rem 0; }
 .sys-funguje { color: #8fbf6a; font-weight: 600; }
 .sys-maketa { color: #d49a4a; font-weight: 600; }
 .sys-chybí { color: #c0604a; font-weight: 600; }
@@ -1316,7 +1297,7 @@ body.has-dev .view-full {
 /* Čas a počasí, Scéna: collapsible subsections; open state per browser (localStorage).
    No side indent: labelled rows share one left edge with the rest of the panel. Nesting = L2 sticky + chevron. */
 .storybook-bar details.dev-sub {
-  margin: 0.25rem 0 0;
+  padding-top: 0.25rem;
   padding: 0.1rem 0 0.15rem;
   border-left: none;
 }
@@ -1343,7 +1324,6 @@ body.has-dev .view-full {
   gap: 0.35rem;
   line-height: normal;
   overflow: hidden;
-  margin: 0;
   /* Same horizontal inset as level-1 .box-subhead */
   padding: 0 0.35rem;
   background: var(--panel-solid);
@@ -1361,7 +1341,6 @@ body.has-dev .view-full {
   transform-origin: 50% 50%;
   transition: transform 0.15s;
   flex-shrink: 0;
-  margin: 0;
 }
 .storybook-bar details.dev-sub[open] > summary::before {
   transform: translate(0, -0.14rem) rotate(45deg);
@@ -1375,7 +1354,6 @@ body.has-dev .view-full {
   text-align: left;
   gap: 0.5rem;
   width: 100%;
-  margin-top: 0.35rem;
   padding-top: 0.35rem;
   border-top: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
 }
@@ -1387,7 +1365,6 @@ body.has-dev .view-full {
 .storybook-bar details.dev-sec[data-sec="efekty"] > .dev-scene-compose,
 .storybook-bar .dev-cas-pocasi > .dev-scene-compose {
   border-top: none;
-  margin-top: 0;
   padding-top: 0;
 }
 /* Section body inset matches L1/L2 header text (0.35rem) so control columns share one x. */
@@ -1402,7 +1379,7 @@ body.has-dev .view-full {
   padding-right: 0.35rem;
   box-sizing: border-box;
 }
-.dev-scene-note { margin: 0; font-size: var(--ui-fs-helper, 11.5px); font-weight: var(--ui-fw-body, 400); font-family: var(--ui-font); color: var(--ui-color-helper, var(--muted)); }
+.dev-scene-note { font-size: var(--ui-fs-helper, 11.5px); font-weight: var(--ui-fw-body, 400); font-family: var(--ui-font); color: var(--ui-color-helper, var(--muted)); }
 .dev-scene-warn { font-size: 0.6rem; color: #d9a066; white-space: nowrap; }
 /* Positions: one labelled row per slot on the shared grid (title | cast select). */
 .dev-scene-slots { display: flex; flex-direction: column; gap: 0.3rem; width: 100%; }
@@ -1472,7 +1449,7 @@ body.has-dev .view-full {
   font-size: var(--ui-control-fs);
   line-height: normal;
   cursor: pointer;
-  margin-right: auto;
+  flex: 1 1 auto; justify-content: flex-start; text-align: start;
 }
 .dev-fx-toggle::before {
   content: "";
@@ -1548,7 +1525,6 @@ body.has-dev .view-full {
   align-items: center;
   gap: 0.3rem;
   min-height: var(--ui-control-h);
-  margin: 0;
   line-height: 1.2;
 }
 .dev-scene-compose .dev-scene-row .dev-knob {
@@ -1585,7 +1561,6 @@ body.has-dev .view-full {
 }
 /* In-body section labels (not L1 sticky headers): sentence case, not uppercase. */
 .dev-scene-compose .dev-scene-label {
-  margin: 0;
   font-family: var(--ui-font);
   font-size: var(--ui-fs-section, 12px);
   font-weight: var(--ui-fw-head, 600);
@@ -1630,7 +1605,6 @@ body.has-dev .view-full {
 }
 /* Fixed two-line readout: its text can change with the plate, the box below keeps its place (no jump). */
 .dev-scene-readout {
-  margin: 0;
   min-height: 2.7em;
   max-height: 2.7em;
   overflow: hidden;
@@ -1648,7 +1622,6 @@ body.has-dev .view-full {
   justify-content: space-between;
   gap: 0.4rem;
 }
-.dev-scene-head > .dev-scene-label { margin: 0; }
 /* Dev: scene objects that take actions (interactive) outlined in the scene, Ohraničení UI only. */
 .landing-bg > .scene-compose .scene-hotspot {
   position: absolute;
@@ -1664,22 +1637,22 @@ body.has-dev .view-full {
   font-size: 0.7rem;
   color: var(--muted);
 }
-.dev-scene-objects ul {
-  margin: 0.2rem 0 0;
+.dev-scene-objects [role="list"] {
+  padding-top: 0.2rem;
   padding: 0 0 0 0.9rem;
   font: 0.65rem/1.35 ui-monospace, monospace;
   color: var(--muted);
 }
-.dev-scene-objects li[data-source="cutout"],
-.dev-scene-objects li[data-source="legacy"] {
+.dev-scene-objects [role="listitem"][data-source="cutout"],
+.dev-scene-objects [role="listitem"][data-source="legacy"] {
   color: inherit;
 }
-.dev-scene-objects li[data-source="missing"],
-.dev-scene-objects li[data-source="baked"] {
+.dev-scene-objects [role="listitem"][data-source="missing"],
+.dev-scene-objects [role="listitem"][data-source="baked"] {
   color: #d9a066;
 }
 .dev-scene-compose .dev-scene-slot select {
-  margin-left: 0.25rem;
+  position: relative; inset-inline-start: 0.25rem;
   font-size: 0.7rem;
 }
 /* Bake / scene crossfade (outgoing frame); duration matches SCENE_FADE_MS in app.js */
@@ -1712,7 +1685,7 @@ body.has-dev .view-full {
   gap: var(--stack);
   max-width: var(--content-max);
   width: 100%;
-  margin: 0 auto;
+  align-self: center;
   /* Edge-to-edge shell → pad chrome for notch / home indicator. */
   padding:
     max(var(--space-3), var(--safe-t))
@@ -1782,7 +1755,6 @@ body.has-dev .view-full {
   width: 1.35rem;
   /* the box is exactly the first text line (copy: line-height 1.35 of the button font; letter: 0.8em) so the letter centres on it */
   height: calc(1.35em / 0.8);
-  margin-top: 0;
   padding: 0;
   border: none;
   border-radius: 0;
@@ -1806,8 +1778,8 @@ body.has-dev .view-full {
 .choice.picked .choice-letter {
   color: var(--accent);
 }
-.auth-card h2 { margin: 0; font-weight: 500; }
-.sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.auth-card h2 { font-weight: 500; }
+.sub { color: var(--muted); font-size: 0.95rem; }
 label {
   display: grid;
   gap: 0.3rem;
@@ -1859,7 +1831,6 @@ input[type="range"] {
 /* narrativní beat: kurzíva (atmosféra) + vlevo (čitelnost více odstavců); gesta = .choice-act */
 .prose-beat,
 .origin-text {
-  margin: 0;
   font-style: italic;
   font-size: 0.95rem;
   line-height: 1.5;
@@ -1974,7 +1945,6 @@ input[type="range"] {
   gap: 0.35rem;
   align-items: center;
   font-size: 0.75rem;
-  margin: 0;
 }
 .bar i {
   display: block;
@@ -2007,7 +1977,6 @@ input[type="range"] {
   border: none;
   background: transparent;
   padding: 0;
-  margin: 0 auto;
   flex: 1 1 auto;
   max-height: none;
   /* o úroveň níž než boxy: lehký odsazení ze stran */
@@ -2215,7 +2184,6 @@ abbr.kodex:focus-visible::after {
   background: var(--panel-solid);
   box-shadow: 0 1px 0 rgba(185, 168, 148, 0.25);
   padding: 0.4rem 0.15rem;
-  margin: 0;
 }
 .origin-acc > summary::-webkit-details-marker { display: none; }
 .origin-acc > summary::before {
@@ -2226,7 +2194,7 @@ abbr.kodex:focus-visible::after {
   border-bottom: 1.5px solid var(--accent);
   transform: rotate(-45deg);
   transition: transform 0.15s;
-  margin: 0 0.1rem;
+  padding-inline: 0.1rem;
 }
 .origin-acc[open] > summary::before { transform: rotate(45deg); }
 .choice.picked {
@@ -2262,8 +2230,7 @@ button.locked,
   position: relative;
   flex-shrink: 0;
   min-height: 2.85rem;
-  padding-bottom: 0.35rem;
-  margin: 0 0 0.2rem;
+  padding-bottom: calc(0.35rem + 0.2rem);
   border-bottom: 1px solid rgba(185, 168, 148, 0.28);
   background: rgba(42, 34, 28, 0.98);
   z-index: 3;
@@ -2356,7 +2323,7 @@ button.locked,
 .prose-beat,
 .origin-text { text-wrap: pretty; }
 .confirm-sheet { width: min(24rem, 100%); gap: 0.6rem; padding: 0.85rem 0.85rem 1rem; box-sizing: border-box; }
-.confirm-sheet p { margin: 0; font-size: 0.88rem; line-height: 1.4; color: var(--muted); }
+.confirm-sheet .confirm-text { font-size: 0.88rem; line-height: 1.4; color: var(--muted); }
 .confirm-sheet strong:first-child { color: var(--accent); }
 /* Modal without a header (demo end, back to the prolog start): centred text, balanced lines (nbspCzech keeps the last word with the one before) */
 .confirm-sheet.modal-centred { text-align: center; }
@@ -2580,7 +2547,7 @@ button.locked,
 }
 /* Legacy group label: same level-1 section look (uppercase small) if still present. */
 .dev-group {
-  margin: 0.25rem 0 0;
+  padding-top: 0.25rem;
   padding: 0 0.35rem;
   font-family: var(--ui-font);
   font-size: var(--ui-fs-section, 12px);
@@ -2605,7 +2572,7 @@ button.btn-primary:hover:not(:disabled) .choice-letter {
     color: var(--accent-text);
   }
 }
-.origin-reply { margin: 0.25rem 0 0.5rem; font-style: italic; color: var(--muted); }
+.origin-reply { padding: 0.25rem 0 0.5rem; font-style: italic; color: var(--muted); }
 [data-knob-mode][hidden] { display: none !important; }
 
 /* Prolog: soft melt plate under action box (see intent/ui.md). Desktop bottom bar;
@@ -2924,7 +2891,6 @@ button.btn-primary:hover:not(:disabled) .choice-letter {
   height: 3rem;
   min-width: 0;
   padding: 0;
-  margin: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3004,7 +2970,6 @@ button.btn-primary:hover:not(:disabled) .choice-letter {
   }
   /* Keep content against the chrome rails (centering broke ▴▾ distances). */
   [data-screen="origins"] .prolog-frame #origins-box .origin-flow-scroll {
-    margin-block: 0;
   }
   /*
    * One-scroll: soft floor-mask on .origin-flow (underlay/melt behind – no dark wash).
@@ -3129,7 +3094,7 @@ button.btn-primary:hover:not(:disabled) .choice-letter {
 }
 [data-screen="origins"] .prolog-frame .auth-card > .origin-progress .progress-track {
   width: min(7.5rem, 40vw);
-  margin: 0 auto;
+  justify-self: center;
 }
 @property --origins-exchange-opacity {
   syntax: "<number>";
@@ -3219,14 +3184,13 @@ button.btn-primary:hover:not(:disabled) .choice-letter {
   overflow: hidden;
 }
 /*
- * Top-align always (same as phone). margin-block:auto pulled short content
+ * Top-align always (same as phone). Centring on the block axis pulled short content
  * toward the progress band and broke equal air to ▴ / progress.
  */
 [data-screen="origins"] .prolog-frame #origins-box .origin-body {
   flex: 1 1 auto;
   min-height: 0;
   max-height: 100%;
-  margin-block: 0;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -3237,7 +3201,6 @@ button.btn-primary:hover:not(:disabled) .choice-letter {
   flex: 1 1 auto;
   gap: var(--prolog-near);
   align-content: start; /* top-aligned directly under the text; no centring, so the list does not jump when the count changes */
-  margin-block: 0;
   overflow-y: auto;
   min-height: 0;
   max-height: 100%;
@@ -3445,7 +3408,6 @@ html.debug-hitboxes [data-screen="origins"]:is(.is-peek, .is-peek-expanding):not
   font-size: 1.05rem;
   line-height: 1.55;
   color: var(--fg);
-  margin: 0;
   max-width: 42rem; /* čitelný řádek i když box na šířku roste */
 }
 [data-screen="origins"] .prolog-frame .choice.btn-action {
@@ -3571,8 +3533,7 @@ html.debug-hitboxes [data-screen="origins"]:is(.is-peek, .is-peek-expanding):not
     flex: 1 1 0;
     min-height: 0;
     max-height: 100%;
-    /* top-align: margin auto would break equal ▴▾ air to content */
-    margin-block: 0;
+    /* top-align: block centring would break equal ▴▾ air to content */
     gap: var(--prolog-section); /* text band ↔ choices band */
     /* pad ignored by scrollContentNeedsOverflow; last choice clears bottom fade/chrome */
     padding-bottom: var(--prolog-near);
@@ -3586,7 +3547,6 @@ html.debug-hitboxes [data-screen="origins"]:is(.is-peek, .is-peek-expanding):not
     flex: 0 0 auto;
     min-height: 0;
     gap: var(--prolog-section);
-    margin-bottom: 0;
   }
   [data-screen="origins"] .prolog-frame #origins-box .origin-scroll-pane {
     flex: 0 0 auto;
@@ -3607,14 +3567,12 @@ html.debug-hitboxes [data-screen="origins"]:is(.is-peek, .is-peek-expanding):not
     flex: 0 0 auto;
     overflow: visible;
     min-height: 0;
-    margin-block: 0;
   }
   [data-screen="origins"] .prolog-frame #origins-box .choice-stack {
     flex: 0 0 auto;
     overflow: visible;
     min-height: 0;
     gap: var(--prolog-near);
-    margin-block: 0;
   }
 }
 /* Tablet portrait: the card's text is capped at 42rem, so the same share left a dead band under the choices; give it to the picture. */
@@ -3724,7 +3682,7 @@ html.debug-hitboxes [data-screen="origins"]:is(.is-peek, .is-peek-expanding):not
     /* Wider text column; scene still reads on the left (~40%). */
     width: var(--prolog-landscape-card-w);
     max-width: 100%;
-    margin-left: auto;
+    align-self: flex-end;
     /* is-card-left (subject on the right): slide the card to the left half. */
     position: relative;
     left: 0;
@@ -3996,7 +3954,6 @@ html.debug-hitboxes [data-screen="origins"]:is(.is-peek, .is-peek-expanding):not
     flex: 1 1 0;
     min-height: 0;
     max-height: 100%;
-    margin-block: 0;
     gap: var(--prolog-section);
     padding-bottom: var(--prolog-near);
     overflow-x: hidden;
@@ -4009,7 +3966,6 @@ html.debug-hitboxes [data-screen="origins"]:is(.is-peek, .is-peek-expanding):not
     flex: 0 0 auto;
     min-height: 0;
     gap: var(--prolog-near);
-    margin-bottom: 0;
   }
   [data-screen="origins"] .prolog-frame #origins-box .origin-scroll-pane {
     flex: 0 0 auto;
@@ -4097,7 +4053,7 @@ html.debug-hitboxes [data-screen="origins"]:is(.is-peek, .is-peek-expanding):not
   justify-content: center;
   width: 2.1rem;
   height: 2.1rem;
-  margin-inline: auto;
+  justify-self: center;
   padding: 0;
   border: 1px solid rgba(212, 168, 83, 0.4);
   border-radius: 50%;
